@@ -17,8 +17,8 @@ html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px);back
 body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-weight:300;line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 em{font-family:var(--fancy);font-style:italic;font-weight:400}
 a{color:inherit}
-#bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:#0a0d14}
-#stage{position:absolute;--px:4px}
+#bg{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:0;pointer-events:none;overflow:hidden;background:#07090e}
+#stage{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);--px:4px;--ar:1.7778;width:max(100vw,calc(100vh * var(--ar)));height:max(100vh,calc(100vw / var(--ar)));width:max(100vw,calc(100lvh * var(--ar)));height:max(100lvh,calc(100vw / var(--ar)))}
 #px{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
 #stage .g{position:absolute;border-radius:50%;mix-blend-mode:screen;filter:blur(calc(var(--px)*3));will-change:opacity}
 .g-crt{background:radial-gradient(closest-side,rgba(150,195,255,.42),rgba(110,150,235,.16) 55%,transparent);animation:flick 3.7s steps(1) infinite}
@@ -56,22 +56,21 @@ p em{color:var(--fg)}
 .cols{display:grid;grid-template-columns:minmax(0,1fr);gap:4rem;align-items:center}
 .chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.6rem}
 .chips span{font-family:var(--mono);font-size:.74rem;border:1px solid var(--line);padding:.35rem .8rem;border-radius:99px;color:var(--dim)}
-.experience{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;margin-top:3rem;background:var(--line);border:1px solid var(--line)}
-.experience article{background:transparent;padding:1.5rem;transition:background .35s,color .35s}
-.experience article:hover{background:rgba(255,255,255,.4);color:var(--bg)}
-.experience article:hover .meta,.experience article:hover p{color:rgba(0,0,0,.62)}
+.experience{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:3rem;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.experience article{background:rgba(6,8,13,.62);padding:1.5rem;transition:background .35s,box-shadow .35s}
 .experience h3{font-size:1rem;margin-bottom:.3rem}
 .experience .meta{font-family:var(--mono);font-size:.7rem;color:var(--dim);margin-bottom:.6rem}
 .experience p{font-size:.9rem;margin:0}
 /* projects */
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:2.4rem}
-.card{background:transparent;padding:2rem;display:flex;flex-direction:column;transition:background .35s,color .35s}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line);margin-top:2.4rem}
+.card{background:rgba(6,8,13,.62);padding:2rem;display:flex;flex-direction:column;transition:background .35s,box-shadow .35s}
 .card h3{font-size:1.4rem;margin-bottom:.9rem}
 .card p{font-size:.95rem;flex:1}
 .tags{font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;color:var(--dim);margin:.4rem 0 1rem}
 .card a{font-family:var(--title);font-size:.85rem;text-decoration:none;border-bottom:1px solid currentColor;align-self:flex-start;padding-bottom:2px}
-.card:hover{background:rgba(255,255,255,.4);color:var(--bg)}
-.card:hover p,.card:hover .tags{color:rgba(0,0,0,.62)}
+@media(hover:hover){.card:hover,.experience article:hover{background:rgba(22,32,52,.78);box-shadow:inset 0 0 0 1px rgba(150,190,255,.35)}.card:hover p,.card:hover .tags,.experience article:hover p,.experience article:hover .meta{color:rgba(255,255,255,.85)}}
+.card,.experience article{border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.card,.card *,.experience article,.experience article *{text-shadow:none}
 .feat{grid-column:1/-1}
 .proj-top{display:flex;gap:3rem;align-items:flex-end;justify-content:space-between;flex-wrap:wrap}
 /* contact */
@@ -86,6 +85,7 @@ footer{margin-top:4rem;font-family:var(--mono);font-size:.7rem;color:var(--dim);
 .dots a.on{background:var(--fg);transform:scale(1.35)}
 .rv{opacity:0;transform:translateY(22px);transition:opacity .9s ease,transform .9s ease;transition-delay:var(--d,0s)}
 .rv.in{opacity:1;transform:none}
+@media(max-width:600px){.dots{display:none}#scrim{background:linear-gradient(rgba(5,7,11,.3),rgba(5,7,11,.55) 40%,rgba(5,7,11,.7))}}
 @media(max-width:820px){.cols,.experience{grid-template-columns:1fr}.cols{gap:2.4rem}.grid{grid-template-columns:1fr}.sec{padding:84px 8vw}.card{padding:1.5rem}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
 </style>
@@ -175,6 +175,6 @@ $$('.rv').forEach(e=>io.observe(e));
 const dots=$$('.dots a'),io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)dots.forEach((d,i)=>d.classList.toggle('on',secs[i]===e.target))}),{rootMargin:'-50% 0px -50% 0px'});
 secs.forEach(s=>io2.observe(s));
 </script>
-<script src="assets/room-bg.js"></script>
+<script src="assets/room-bg.js?v=4"></script>
 </body>
 </html>
