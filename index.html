@@ -428,7 +428,20 @@
         calc(var(--gut) + env(safe-area-inset-top, 0px) + 8px)
         clamp(24px, 4vw, 56px)
         calc(var(--gut) + 40px);
-      background: rgba(5, 7, 11, .78);
+      /* frosted glass: translucent tint over a heavy blur, faint top-left sheen */
+      background:
+        linear-gradient(160deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, .015) 35%, rgba(255, 255, 255, 0) 60%),
+        rgba(8, 11, 18, .4);
+      -webkit-backdrop-filter: blur(6px) saturate(140%);
+      backdrop-filter: blur(6px) saturate(140%);
+      border-right: 1px solid rgba(255, 255, 255, .14);
+
+      /* soft light: inner rim highlight */
+      box-shadow:
+        inset -1px 0 0 rgba(255, 255, 255, .06),
+        inset 0 1px 0 rgba(255, 255, 255, .08),
+        inset -24px 0 48px -32px rgba(200, 220, 255, .18);
+
       clip-path: inset(0 100% 0 0);
       transition: clip-path 1.1s var(--e);
       visibility: hidden;
@@ -436,16 +449,6 @@
 
     #panel::-webkit-scrollbar {
       display: none;
-    }
-
-    #panel::after {
-      content: '';
-      position: fixed;
-      top: 0;
-      bottom: 0;
-      left: min(640px, 100%);
-      width: 1px;
-      background: var(--hair);
     }
 
     .open #panel {
@@ -715,12 +718,11 @@
       }
 
       #panel {
-        background: rgba(5, 7, 11, .86);
+        background:
+          linear-gradient(160deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, 0) 45%),
+          rgba(8, 11, 18, .5);
+        border-right: 0;
         padding-top: calc(var(--gut) + env(safe-area-inset-top, 0px) + 120px);
-      }
-
-      #panel::after {
-        display: none;
       }
 
       .open .tr {
@@ -783,15 +785,18 @@
     <section class="pg" id="p-about" data-n="about">
       <h2 class="it">about <em>me</em></h2>
       <p class="lead it">
-        i'm pursuing a Diploma in Computer Science and Engineering at LBS Institute of Technology for Women in Thiruvananthapuram (2024–present),
-        working across <em>low-level systems</em>, applied machine learning, and security testing.
+        I am a third-year Diploma student in Computer Science and Engineering at LBS Institute of Technology for Women, Thiruvananthapuram,
+        with a focus on <em>low-level systems</em>, applied machine learning, and software security.
       </p>
       <p class="it">
-        i <em>C</em> better than java. terminal person, systems builder, and hyperpop listener. my QA and security internship at C-DIT included
-        Selenium automation and an audit that documented 17 functional and security vulnerabilities.
+        My professional experience includes a QA and security assessment internship at C-DIT, where I
+        conducted black-box testing of an eTicket web portal and documented 17 functional and security vulnerabilities.
+        I have also completed internships in embedded systems and IoT at Keltron, and in machine learning at LBS Centre for Science &amp; Technology.
       </p>
       <p class="it">
-        from Linux From Scratch and bare-metal unikernels to private, on-device audio analysis: i like understanding what happens <em>beneath the interface</em>.
+        My project work ranges from building a complete Linux system from source to Aegis, an offline Android application for deepfake voice detection.
+        I am currently developing a bare-metal unikernel inference engine and a machine learning framework in C, driven by an interest in
+        understanding how systems work <em>beneath the interface</em>.
       </p>
       <dl class="stack it">
         <div>
@@ -808,7 +813,7 @@
         </div>
         <div>
           <dt>security · qa</dt>
-          <dd>Selenium POM · OWASP ZAP<br>Burp Suite · Nikto / Nmap</dd>
+          <dd>Black-box testing · Web app security<br>OWASP ZAP · Burp Suite · Nmap · Nikto</dd>
         </div>
       </dl>
     </section>
@@ -822,8 +827,8 @@
           <span class="no">05—06·26</span>
           <span class="org">C-DIT · Thiruvananthapuram</span>
           <p>
-            Built a modular Python Selenium suite using Page Object Model patterns and audited an eTicket portal with Nikto, Burp Suite,
-            OWASP ZAP, Metasploit, Nmap, and Whois. Documented 17 findings.
+            Performed black-box security and functional testing of an eTicket portal, identifying and documenting
+            17 vulnerabilities.
           </p>
         </li>
         <li class="row it">
