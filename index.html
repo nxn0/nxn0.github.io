@@ -32,250 +32,205 @@ a{color:inherit}
 @keyframes flick{0%{opacity:.9}11%{opacity:.74}12%{opacity:.96}37%{opacity:.84}38%{opacity:.58}39%{opacity:.9}64%{opacity:.8}81%{opacity:.97}}
 @keyframes breathe{0%,100%{opacity:.75}50%{opacity:1}}
 #scrim{position:absolute;inset:0;opacity:var(--dim,.5);background:radial-gradient(130% 95% at 50% 38%,rgba(7,6,12,.2),rgba(7,6,12,.75)),linear-gradient(90deg,rgba(7,6,12,.55),rgba(7,6,12,0) 65%)}
-/* ───────── text layer ───────── */
-:root{--mute:rgba(255,255,255,.76);--faint:rgba(255,255,255,.5);--hair:rgba(255,255,255,.16);--e:cubic-bezier(.16,1,.3,1);--gut:clamp(20px,5vw,72px)}
+/* ───────── text layer: corners + drawer ───────── */
+:root{--mute:rgba(255,255,255,.74);--faint:rgba(255,255,255,.48);--hair:rgba(255,255,255,.16);--e:cubic-bezier(.16,1,.3,1);--gut:clamp(18px,3.2vw,44px)}
+html,body{height:100%;overflow:hidden}
 ::selection{background:#fff;color:#05070b}
-a:focus-visible{outline:1px solid #fff;outline-offset:4px}
-.sec{position:relative;z-index:1;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:clamp(96px,14vh,140px) var(--gut)}
-.wrap{position:relative;width:100%;max-width:1180px;margin:0 auto}
-.wrap::before{content:'';position:absolute;inset:-8% -10%;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,rgba(4,6,10,.62),rgba(4,6,10,.38) 60%,transparent)}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-h1,h2,h3{font-family:var(--title);font-weight:700;letter-spacing:-.025em;margin:0;line-height:1}
-p{margin:0;color:var(--mute);font-size:1rem;line-height:1.7;max-width:56ch}
+a:focus-visible,button:focus-visible{outline:1px solid #fff;outline-offset:4px}
+#scrim{transition:opacity 1.2s var(--e)}
+p{margin:0;color:var(--mute);line-height:1.7}
 p em{color:var(--fg)}
-.lbl{display:block;font-family:var(--mono);font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;color:var(--faint);white-space:pre-wrap}
-/* top bar */
-.bar{position:fixed;left:0;right:0;top:0;z-index:6;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:calc(20px + env(safe-area-inset-top,0px)) var(--gut) 20px;font-family:var(--mono);font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
-.bar a{text-decoration:none}
-.brand{color:var(--fg);justify-self:start}
-.bar nav{display:flex;gap:2.4rem}
-.bar nav a{position:relative;padding:4px 0;transition:color .4s}
-.bar nav a::after{content:'';position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .6s var(--e)}
-.bar nav a:hover,.bar nav a.on{color:var(--fg)}
-.bar nav a:hover::after,.bar nav a.on::after{transform:scaleX(1);transform-origin:left}
-.where{justify-self:end;display:flex;gap:.9em;white-space:nowrap}
-.where b{font-weight:400;color:var(--fg)}
-/* reveal primitives */
-.rv{opacity:0;transform:translate3d(0,24px,0);filter:blur(8px);transition:opacity 1.3s var(--e) var(--d,0s),transform 1.3s var(--e) var(--d,0s),filter 1.3s var(--e) var(--d,0s)}
-.rv.in{opacity:1;transform:none;filter:none}
-.mask{display:block;overflow:hidden;padding-bottom:.14em;margin-bottom:-.14em}
-.mask .m{display:inline-block;transform:translate3d(0,112%,0) rotate(4deg);transform-origin:0 100%;transition:transform 1.5s var(--e) var(--d,0s)}
-.mask.in .m{transform:none}
-.rule{height:1px;background:var(--hair);transform:scaleX(0);transform-origin:left;transition:transform 1.6s var(--e) var(--d,0s)}
-.rule.in{transform:none}
-/* hero */
-.hero .wrap{transform:translate3d(0,calc(var(--x,0) * -90px),0);opacity:calc(1 - var(--x,0) * 1.15);filter:blur(calc(var(--x,0) * 10px))}
-.hero h1{font-size:clamp(1.6rem,3.6vw,2.8rem);font-weight:700;margin:1.8rem 0 1.4rem}
-.hero h1 em{font-weight:400}
-#name{font-family:var(--mono);color:var(--fg);white-space:pre;margin:0 0 2.4rem;line-height:.95;font-size:clamp(9px,3.3vw,38px);overflow:visible}
-.lead{font-size:clamp(1.05rem,1.8vw,1.35rem);color:var(--fg);max-width:42ch;line-height:1.55}
+h2,h3{font-family:var(--title);font-weight:700;letter-spacing:-.02em;margin:0;line-height:1.1}
+.lbl{display:block;font-family:var(--mono);font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--faint)}
+/* corners */
+.c{position:fixed;z-index:4;max-width:min(360px,calc(50vw - var(--gut)*1.5));transition:opacity .9s var(--e),filter .9s var(--e),transform .9s var(--e)}
+.c::before{content:'';position:absolute;inset:-60px -80px;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,rgba(4,6,10,.55),transparent)}
+.tl{left:var(--gut);top:calc(var(--gut) + env(safe-area-inset-top,0px))}
+.tr{right:var(--gut);top:calc(var(--gut) + env(safe-area-inset-top,0px));text-align:right}
+.bl{left:var(--gut);bottom:calc(var(--gut) + env(safe-area-inset-bottom,0px))}
+.br{right:var(--gut);bottom:calc(var(--gut) + env(safe-area-inset-bottom,0px));text-align:right}
+.nm{display:block;font-family:var(--title);font-weight:700;font-size:.95rem;letter-spacing:-.01em;text-decoration:none;color:var(--fg);margin-bottom:.4rem;white-space:nowrap}
+.tr nav{display:flex;flex-direction:column;align-items:flex-end;gap:.35rem}
+.tr a{position:relative;font-family:var(--mono);font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;text-decoration:none;color:var(--mute);padding:2px 0;transition:color .4s}
+.tr a::before{content:'';position:absolute;right:calc(100% + 10px);top:50%;width:18px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .6s var(--e)}
+.tr a:hover,.tr a.on{color:var(--fg)}
+.tr a:hover::before,.tr a.on::before{transform:scaleX(1)}
+.bl p{font-size:.86rem;line-height:1.5;color:var(--fg);max-width:30ch;margin-bottom:.5rem}
 .cur{animation:blink 1.1s steps(1) infinite;font-family:var(--mono)}
 @keyframes blink{50%{opacity:0}}
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem;margin:clamp(2.6rem,7vh,4.4rem) 0 0;padding-top:1.4rem;position:relative}
-.facts>.rule{position:absolute;left:0;right:0;top:0}
-.facts dt{font-family:var(--mono);font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--faint);margin-bottom:.5rem}
-.facts dd{margin:0;font-size:.92rem;color:var(--fg);line-height:1.5}
-.hint{position:absolute;right:var(--gut);bottom:calc(30px + env(safe-area-inset-bottom,0px));font-family:var(--mono);font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:var(--faint);display:flex;align-items:center;gap:1rem;opacity:calc(1 - var(--x,0) * 3)}
-.hint::after{content:'';width:48px;height:1px;background:var(--fg);transform-origin:left;animation:sweep 2.4s var(--e) infinite}
-@keyframes sweep{0%{transform:scaleX(0)}55%{transform:scaleX(1);transform-origin:left}56%{transform-origin:right}100%{transform:scaleX(0);transform-origin:right}}
-/* section heads */
-.head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:1rem 2rem;margin-bottom:clamp(2.4rem,6vh,4rem)}
-.head .lbl{grid-column:1/-1}
-h2{font-size:clamp(2.8rem,8.2vw,7rem);letter-spacing:-.045em;line-height:.92}
-h2 em{letter-spacing:-.02em;font-weight:400}
-.count{font-family:var(--mono);font-size:.7rem;letter-spacing:.2em;color:var(--faint);padding-bottom:.6em}
-.sub{display:flex;justify-content:space-between;align-items:baseline;margin:clamp(4rem,10vh,6.5rem) 0 1.2rem}
-/* about */
-.about{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(2rem,5vw,5rem);align-items:start}
-.about .big{font-size:clamp(1.25rem,2.3vw,1.85rem);line-height:1.38;color:var(--fg);letter-spacing:-.01em;max-width:30ch}
-.about .big em{font-size:1.04em}
-.about .side p+p{margin-top:1.3rem}
-.stack{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.6rem 2rem;margin:clamp(3rem,7vh,4.5rem) 0 0;padding-top:1.4rem;position:relative}
-.stack>.rule{position:absolute;left:0;right:0;top:0}
-.stack dt{font-family:var(--mono);font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--faint);margin-bottom:.7rem}
-.stack dd{margin:0;font-size:.88rem;line-height:1.85;color:var(--mute)}
-/* list rows — shared by experience + projects */
-.list{list-style:none;margin:0;padding:0}
-.row{position:relative;display:grid;grid-template-columns:8.5rem minmax(0,1fr) minmax(0,1.25fr) 7rem;gap:1.6rem;align-items:baseline;padding:1.7rem 1.4rem;
-background:linear-gradient(#fff,#fff) 0 0/1px 0% no-repeat,rgba(6,8,13,.56);
-transition:opacity 1.3s var(--e) var(--d,0s),transform 1.3s var(--e) var(--d,0s),filter 1.3s var(--e) var(--d,0s),background .7s var(--e)}
-.row::before,.row:last-child::after{content:'';position:absolute;left:0;right:0;top:0;height:1px;background:var(--hair);transform:scaleX(0);transform-origin:left;transition:transform 1.6s var(--e) calc(var(--d,0s) + .1s)}
-.row:last-child::after{top:auto;bottom:0}
-.row.in::before,.row.in:last-child::after{transform:none}
-.row .no{font-family:var(--mono);font-size:.66rem;letter-spacing:.18em;color:var(--faint);transition:color .5s}
-.row .what{transition:transform .7s var(--e)}
-.row h3{font-size:clamp(1.05rem,1.6vw,1.3rem);letter-spacing:-.02em;line-height:1.2;color:var(--fg)}
-.row .org{display:block;margin-top:.45rem;font-family:var(--mono);font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);transition:color .5s}
-.row p{font-size:.92rem;line-height:1.65;transition:color .5s}
-.row .go{display:flex;flex-direction:column;align-items:flex-end;gap:.35rem;font-family:var(--mono);font-size:.64rem;letter-spacing:.16em;text-transform:uppercase}
-.row .go a{text-decoration:none;color:var(--mute);position:relative;padding-bottom:2px;transition:color .4s}
-.row .go a::after{content:'';position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(.25);transform-origin:right;transition:transform .6s var(--e)}
-.row .go a:hover::after{transform:scaleX(1)}
-.exp .row{grid-template-columns:8.5rem minmax(0,1fr) minmax(0,1.25fr)}
+.br .lbl+.lbl{margin-top:.35rem}
+.br b{font-weight:400;color:var(--fg)}
+/* load-in */
+.ld{opacity:0;filter:blur(6px);transform:translate3d(0,8px,0);transition:opacity 1.4s var(--e) var(--d,0s),filter 1.4s var(--e) var(--d,0s),transform 1.4s var(--e) var(--d,0s)}
+.ready .ld{opacity:1;filter:none;transform:none}
+/* when a drawer is open the non-nav corners recede */
+.open .bl,.open .br{opacity:.0;filter:blur(4px)}
+.open .tl{opacity:.0;filter:blur(4px);pointer-events:none}
+/* drawer */
+#veil{position:fixed;inset:0;z-index:2;cursor:crosshair;display:none}
+.open #veil{display:block}
+#panel{position:fixed;z-index:3;top:0;bottom:0;left:0;width:min(640px,100%);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;
+padding:calc(var(--gut) + env(safe-area-inset-top,0px) + 8px) clamp(24px,4vw,56px) calc(var(--gut) + 40px);background:rgba(5,7,11,.78);
+clip-path:inset(0 100% 0 0);transition:clip-path 1.1s var(--e);visibility:hidden}
+#panel::-webkit-scrollbar{display:none}
+#panel::after{content:'';position:fixed;top:0;bottom:0;left:min(640px,100%);width:1px;background:var(--hair)}
+.open #panel{clip-path:inset(0);visibility:visible}
+#panel.shut{transition:clip-path .7s var(--e),visibility 0s .7s}
+.x{all:unset;cursor:pointer;font-family:var(--mono);font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--faint);transition:color .4s}
+.x:hover{color:var(--fg)}
+.pg{display:none}.pg.cur-pg{display:block}
+.pg h2{font-size:clamp(2.4rem,6vw,4.2rem);letter-spacing:-.045em;line-height:.95;margin:clamp(2.5rem,9vh,5rem) 0 2rem}
+.pg h2 em{font-weight:400;letter-spacing:-.02em}
+.it{opacity:0;filter:blur(8px);transform:translate3d(-14px,0,0);transition:opacity 1.1s var(--e),filter 1.1s var(--e),transform 1.1s var(--e);transition-delay:var(--d,0s)}
+.pg.in .it{opacity:1;filter:none;transform:none}
+.pg .lead{font-size:1.12rem;line-height:1.55;color:var(--fg);margin-bottom:1.4rem}
+.pg p+p{margin-top:1rem}
+.pg p{font-size:.92rem}
+.stack{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem 2rem;margin:2.4rem 0 0;padding-top:1.4rem;border-top:1px solid var(--hair)}
+.stack dt{font-family:var(--mono);font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;color:var(--faint);margin-bottom:.5rem}
+.stack dd{margin:0;font-size:.86rem;line-height:1.8;color:var(--mute)}
+/* rows (experience + work) */
+.list{list-style:none;margin:0 -1rem;padding:0;border-top:1px solid var(--hair)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.5rem 1rem;padding:1.3rem 1rem;border-bottom:1px solid var(--hair);background:linear-gradient(#fff,#fff) 0 0/1px 0% no-repeat,rgba(255,255,255,0);transition:opacity 1.1s var(--e) var(--d,0s),filter 1.1s var(--e) var(--d,0s),transform 1.1s var(--e) var(--d,0s),background .6s var(--e)}
+.row .no{font-family:var(--mono);font-size:.6rem;letter-spacing:.18em;color:var(--faint);grid-column:2;grid-row:1;text-align:right;transition:color .4s}
+.row h3{font-size:1.05rem;color:var(--fg);grid-column:1;transition:transform .6s var(--e)}
+.row .org{grid-column:1/-1;font-family:var(--mono);font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);transition:color .4s}
+.row p{grid-column:1/-1;font-size:.86rem;line-height:1.6;color:var(--mute);transition:color .4s}
+.row .go{grid-column:1/-1;display:flex;gap:1.4rem;font-family:var(--mono);font-size:.6rem;letter-spacing:.18em;text-transform:uppercase}
+.row .go a{color:var(--mute);text-decoration:none;border-bottom:1px solid var(--hair);padding-bottom:2px;transition:color .4s,border-color .4s}
 @media(hover:hover){
-.row:hover{background:linear-gradient(#fff,#fff) 0 0/1px 100% no-repeat,rgba(6,8,13,.24)}
-.row:hover .what{transform:translateX(.7rem)}
-.row:hover p,.row:hover .no,.row:hover .org,.row:hover .go a{color:#fff}}
+.row:hover{background:linear-gradient(#fff,#fff) 0 0/1px 100% no-repeat,rgba(255,255,255,.035)}
+.row:hover h3{transform:translateX(.5rem)}
+.row:hover p,.row:hover .no,.row:hover .org,.row:hover .go a{color:#fff}
+.row .go a:hover{border-color:#fff}}
 /* contact */
-.links{margin-top:clamp(2.4rem,6vh,3.6rem)}
-.links a,.links .row2{position:relative;display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:1.5rem 0;text-decoration:none;font-family:var(--title);font-size:clamp(1.6rem,4.6vw,3.4rem);font-weight:700;letter-spacing:-.035em;line-height:1;transition:opacity .5s var(--e),padding .7s var(--e)}
-.links a::before,.links .row2::before{content:'';position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--hair)}
-.links small{font-family:var(--mono);font-size:.66rem;font-weight:400;letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
-@media(hover:hover){.links:hover a,.links:hover .row2{opacity:.35}.links a:hover,.links .row2:hover{opacity:1;padding-left:1.4rem}}
-footer{margin-top:clamp(3rem,8vh,5rem);display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
-@media(max-width:600px){#scrim{background:linear-gradient(rgba(5,7,11,.3),rgba(5,7,11,.55) 40%,rgba(5,7,11,.7))}}
-@media(max-width:900px){
-.bar{grid-template-columns:1fr auto}.bar nav{display:none}
-.about{grid-template-columns:1fr}.stack{grid-template-columns:repeat(2,minmax(0,1fr))}
-.row,.exp .row{grid-template-columns:minmax(0,1fr) auto;gap:.8rem 1rem;padding:1.4rem 1rem}
-.row .no{grid-column:1/-1;order:-1}.row .what{grid-column:1}.row p{grid-column:1/-1}
-.row .go{grid-column:2;grid-row:2;align-self:start}
-.exp .row .what,.exp .row p{grid-column:1/-1}}
-@media(max-width:600px){.facts{grid-template-columns:1fr;gap:1.1rem}.facts dd{font-size:.88rem}.hint{display:none}.sec{padding:96px var(--gut)}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.mask .m,.rule,.row::before,.row:last-child::after{opacity:1;transform:none;filter:none}.hero .wrap{transform:none;filter:none;opacity:1}html{scroll-behavior:auto}}
+.links a,.links .r2{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:1.1rem 0;border-bottom:1px solid var(--hair);text-decoration:none;font-family:var(--title);font-weight:700;font-size:clamp(1.4rem,3.4vw,2.1rem);letter-spacing:-.03em;line-height:1;transition:padding .6s var(--e),opacity .5s}
+.links{border-top:1px solid var(--hair);margin-top:1.6rem}
+.links small{font-family:var(--mono);font-size:.6rem;font-weight:400;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+@media(hover:hover){.links:hover a,.links:hover .r2{opacity:.35}.links a:hover,.links .r2:hover{opacity:1;padding-left:1rem}}
+@media(max-width:600px){
+#scrim{background:linear-gradient(rgba(5,7,11,.35),rgba(5,7,11,0) 22%,rgba(5,7,11,0) 70%,rgba(5,7,11,.5))}
+.bl{max-width:62vw}.bl p{font-size:.8rem}
+#panel{background:rgba(5,7,11,.86);padding-top:calc(var(--gut) + env(safe-area-inset-top,0px) + 120px)}
+#panel::after{display:none}
+.open .tr{z-index:5}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.ld,.it{opacity:1;filter:none;transform:none}}
 </style>
 </head>
 <body>
 <div id="bg" aria-hidden="true"><div id="stage"><canvas id="px"></canvas></div><div id="scrim"></div></div>
 
-<header class="bar">
-<a class="brand" href="#s1">nxn0</a>
-<nav aria-label="sections"><a href="#s2">about</a><a href="#s3">work</a><a href="#s4">contact</a></nav>
-<span class="where" aria-hidden="true"><span><b id="cnt">01</b> / 04</span><span id="sn">index</span></span>
+<header class="c tl">
+<a class="nm ld" href="#" data-scr>nandana rajan .r</a>
+<span class="lbl ld" style="--d:.15s">@nxn0 · systems · ml · security</span>
 </header>
-
-<main>
-
-<section class="sec hero" id="s1" data-n="index">
-<div class="wrap">
-<span class="lbl rv" data-scr>Nandana Rajan .R — @nxn0 — portfolio 2026</span>
-<h1 class="mask"><span class="m" style="--d:.15s">hi, i'm</span><span class="sr">nandana</span></h1>
-<pre id="name" aria-hidden="true"></pre>
-<p class="lead rv" style="--d:1.15s">i <em>C</em> better than java. low-level kid with hyperpop in her ears.<span class="cur">_</span></p>
-<dl class="facts">
-<div class="rule" style="--d:1.25s"></div>
-<div class="rv" style="--d:1.35s"><dt>based</dt><dd>Thiruvananthapuram, India</dd></div>
-<div class="rv" style="--d:1.45s"><dt>focus</dt><dd>low-level systems · applied ML · security</dd></div>
-<div class="rv" style="--d:1.55s"><dt>now</dt><dd>Diploma, CSE — LBSITW</dd></div>
-</dl>
+<div class="c tr">
+<nav aria-label="sections">
+<a class="ld" style="--d:.3s" href="#about">about</a>
+<a class="ld" style="--d:.38s" href="#experience">experience</a>
+<a class="ld" style="--d:.46s" href="#work">work</a>
+<a class="ld" style="--d:.54s" href="#contact">contact</a>
+</nav>
 </div>
-<div class="hint">scroll</div>
+<div class="c bl">
+<p class="ld" style="--d:.7s">i <em>C</em> better than java. low-level kid with hyperpop in her ears.<span class="cur">_</span></p>
+<span class="lbl ld" style="--d:.8s">thiruvananthapuram, in</span>
+</div>
+<div class="c br">
+<span class="lbl ld" style="--d:.9s"><b id="sn">index</b></span>
+<span class="lbl ld" style="--d:1s"><span id="clk">--:--</span> ist · © 2026</span>
+</div>
+
+<div id="veil" aria-hidden="true"></div>
+<aside id="panel" aria-hidden="true" aria-label="details">
+<button class="x" type="button">close ✕</button>
+
+<section class="pg" id="p-about" data-n="about">
+<h2 class="it">about <em>me</em></h2>
+<p class="lead it">i'm pursuing a Diploma in Computer Science and Engineering at LBS Institute of Technology for Women in Thiruvananthapuram (2024–present), working across <em>low-level systems</em>, applied machine learning, and security testing.</p>
+<p class="it">i <em>C</em> better than java. terminal person, systems builder, and hyperpop listener. my QA and security internship at C-DIT included Selenium automation and an audit that documented 17 functional and security vulnerabilities.</p>
+<p class="it">from Linux From Scratch and bare-metal unikernels to private, on-device audio analysis: i like understanding what happens <em>beneath the interface</em>.</p>
+<dl class="stack it">
+<div><dt>languages</dt><dd>C · Python · Java<br>HTML / CSS / JS</dd></div>
+<div><dt>frameworks · ml</dt><dd>Django · Celery / Redis<br>ONNX Runtime · Wav2Vec2</dd></div>
+<div><dt>systems</dt><dd>Linux shell · Arch / Gentoo / LFS<br>Unikraft · KVM / QEMU<br>GCC / Vim · ESP8266</dd></div>
+<div><dt>security · qa</dt><dd>Selenium POM · OWASP ZAP<br>Burp Suite · Nikto / Nmap</dd></div>
+</dl>
 </section>
 
-<section class="sec" id="s2" data-n="about">
-<div class="wrap">
-<div class="head">
-<span class="lbl rv" data-scr>(02) — about</span>
-<h2 class="mask"><span class="m">about <em>me</em></span></h2>
-</div>
-<div class="about">
-<p class="big rv">i'm pursuing a Diploma in Computer Science and Engineering at LBS Institute of Technology for Women in Thiruvananthapuram (2024–present), working across <em>low-level systems</em>, applied machine learning, and security testing.</p>
-<div class="side">
-<p class="rv" style="--d:.12s">i <em>C</em> better than java. terminal person, systems builder, and hyperpop listener. my QA and security internship at C-DIT included Selenium automation and an audit that documented 17 functional and security vulnerabilities.</p>
-<p class="rv" style="--d:.24s">from Linux From Scratch and bare-metal unikernels to private, on-device audio analysis: i like understanding what happens <em>beneath the interface</em>.</p>
-</div>
-</div>
-<dl class="stack">
-<div class="rule"></div>
-<div class="rv"><dt>languages</dt><dd>C<br>Python<br>Java<br>HTML / CSS / JS</dd></div>
-<div class="rv" style="--d:.08s"><dt>frameworks · ml</dt><dd>Django<br>Celery / Redis<br>ONNX Runtime<br>Wav2Vec2</dd></div>
-<div class="rv" style="--d:.16s"><dt>systems</dt><dd>Linux shell<br>Arch / Gentoo / LFS<br>Unikraft · KVM / QEMU<br>GCC / Vim · ESP8266</dd></div>
-<div class="rv" style="--d:.24s"><dt>security · qa</dt><dd>Selenium POM<br>OWASP ZAP<br>Burp Suite<br>Nikto / Nmap</dd></div>
-</dl>
-
-<div class="sub"><span class="lbl rv" data-scr>experience &amp; education</span><span class="count rv">(04)</span></div>
-<ol class="list exp">
-<li class="row rv"><span class="no">05—06 · 2026</span><div class="what"><h3>QA testing &amp; security assessment intern</h3><span class="org">C-DIT · Thiruvananthapuram</span></div><p>Built a modular Python Selenium suite using Page Object Model patterns and audited an eTicket portal with Nikto, Burp Suite, OWASP ZAP, Metasploit, Nmap, and Whois. Documented 17 findings.</p></li>
-<li class="row rv"><span class="no">05—06 · 2025</span><div class="what"><h3>Embedded systems &amp; IoT intern</h3><span class="org">Keltron Knowledge Centre</span></div><p>Worked on microcontroller output logic and hardware state management, integrating ESP8266 peripherals with remote control and telemetry through Blynk.</p></li>
-<li class="row rv"><span class="no">02—03 · 2025</span><div class="what"><h3>Machine learning intern</h3><span class="org">LBS Centre for Science &amp; Technology · 30-hour intensive</span></div><p>Built data preprocessing and feature engineering pipelines with Python, Pandas, and scikit-learn, then evaluated Logistic Regression, KNN, and SVM models.</p></li>
-<li class="row rv"><span class="no">2024 — now</span><div class="what"><h3>Diploma in Computer Science &amp; Engineering</h3><span class="org">LBSITW · Thiruvananthapuram</span></div><p>Studies include operating systems, data structures in C, computer networks, and full-stack engineering. Earlier education: Govt. Girls HSS, Cotton Hill.</p></li>
-</ol>
-</div>
-</section>
-
-<section class="sec" id="s3" data-n="work">
-<div class="wrap">
-<div class="head">
-<span class="lbl rv" data-scr>(03) — selected work</span>
-<h2 class="mask"><span class="m">my <em>projects</em></span></h2>
-<span class="count rv">(06)</span>
-</div>
+<section class="pg" id="p-experience" data-n="experience">
+<h2 class="it">experi<em>ence</em></h2>
 <ol class="list">
-<li class="row rv"><span class="no">01</span><div class="what"><h3>Aegis</h3><span class="org">deepfake voice detector · Android · Wav2Vec2 · ONNX Runtime</span></div><p>a privacy-first Android app that checks post-call recordings for synthetic voices, processing audio locally as 16 kHz PCM with Wav2Vec2 and ONNX Runtime.</p><span class="go"><a href="https://github.com/nxn0/aegis" target="_blank" rel="noopener">repo ↗</a><a href="https://github.com/nxn0/aegis/releases/tag/1.0.0" target="_blank" rel="noopener">apk v1.0 ↗</a></span></li>
-<li class="row rv"><span class="no">02</span><div class="what"><h3>Vanishing Point</h3><span class="org">Python · Django · Celery · Redis</span></div><p>a library management platform with catalog and checkout workflows, payment verification, and background overdue-fine processing.</p><span class="go"><a href="https://github.com/nxn0/vanishing-point" target="_blank" rel="noopener">repo ↗</a></span></li>
-<li class="row rv"><span class="no">03</span><div class="what"><h3>Linux From Scratch</h3><span class="org">Linux · GCC · glibc · kernel</span></div><p>a bootable Linux system built from source, including a cross-compilation toolchain, custom kernel, bootloader, and init scripts.</p><span class="go"><a href="https://github.com/nxn0" target="_blank" rel="noopener">github ↗</a></span></li>
-<li class="row rv"><span class="no">04</span><div class="what"><h3>Pretty Pastel Pink</h3><span class="org">Firefox theme · Mozilla Add-ons</span></div><p>a pastel pink Firefox theme published on Mozilla Add-ons.</p><span class="go"><a href="https://addons.mozilla.org/en-US/firefox/addon/pretty-pastel-pink" target="_blank" rel="noopener">add-on ↗</a></span></li>
-<li class="row rv"><span class="no">05</span><div class="what"><h3>KamKontroller</h3><span class="org">Qt 6 · C++ · V4L2 · FFmpeg</span></div><p>a desktop camera app for discovering V4L2 devices, previewing video, recording, capturing photos, creating timelapses, and adjusting camera controls.</p><span class="go"><a href="https://github.com/nxn0/kamkontroller" target="_blank" rel="noopener">repo ↗</a></span></li>
-<li class="row rv"><span class="no">06</span><div class="what"><h3>game-recommender-3000</h3><span class="org">Python · logistic regression</span></div><p>a game recommendation system using logistic regression, because why not?</p><span class="go"><a href="https://github.com/nxn0/game-recommender-3000" target="_blank" rel="noopener">repo ↗</a></span></li>
+<li class="row it"><h3>QA testing &amp; security assessment intern</h3><span class="no">05—06·26</span><span class="org">C-DIT · Thiruvananthapuram</span><p>Built a modular Python Selenium suite using Page Object Model patterns and audited an eTicket portal with Nikto, Burp Suite, OWASP ZAP, Metasploit, Nmap, and Whois. Documented 17 findings.</p></li>
+<li class="row it"><h3>Embedded systems &amp; IoT intern</h3><span class="no">05—06·25</span><span class="org">Keltron Knowledge Centre</span><p>Worked on microcontroller output logic and hardware state management, integrating ESP8266 peripherals with remote control and telemetry through Blynk.</p></li>
+<li class="row it"><h3>Machine learning intern</h3><span class="no">02—03·25</span><span class="org">LBS Centre for Science &amp; Technology · 30-hour intensive</span><p>Built data preprocessing and feature engineering pipelines with Python, Pandas, and scikit-learn, then evaluated Logistic Regression, KNN, and SVM models.</p></li>
+<li class="row it"><h3>Diploma in Computer Science &amp; Engineering</h3><span class="no">2024—now</span><span class="org">LBSITW · Thiruvananthapuram</span><p>Studies include operating systems, data structures in C, computer networks, and full-stack engineering. Earlier education: Govt. Girls HSS, Cotton Hill.</p></li>
 </ol>
-</div>
 </section>
 
-<section class="sec contact" id="s4" data-n="contact">
-<div class="wrap">
-<div class="head">
-<span class="lbl rv" data-scr>(04) — contact</span>
-<h2 class="mask"><span class="m">contact <em>me</em></span></h2>
-</div>
-<p class="rv">say hello — about systems, security, or a project worth building.</p>
-<div class="links rv" style="--d:.12s">
-<a href="https://linkedin.com/in/nxn0" target="_blank" rel="noopener"><span>linkedin</span><small>linkedin.com/in/nxn0 ↗</small></a>
-<a href="https://github.com/nxn0" target="_blank" rel="noopener"><span>github</span><small>github.com/nxn0 ↗</small></a>
+<section class="pg" id="p-work" data-n="work">
+<h2 class="it">my <em>projects</em></h2>
+<ol class="list">
+<li class="row it"><h3>Aegis</h3><span class="no">01</span><span class="org">deepfake voice detector · Android · Wav2Vec2 · ONNX Runtime</span><p>a privacy-first Android app that checks post-call recordings for synthetic voices, processing audio locally as 16 kHz PCM with Wav2Vec2 and ONNX Runtime.</p><span class="go"><a href="https://github.com/nxn0/aegis" target="_blank" rel="noopener">repo ↗</a><a href="https://github.com/nxn0/aegis/releases/tag/1.0.0" target="_blank" rel="noopener">apk v1.0 ↗</a></span></li>
+<li class="row it"><h3>Vanishing Point</h3><span class="no">02</span><span class="org">Python · Django · Celery · Redis</span><p>a library management platform with catalog and checkout workflows, payment verification, and background overdue-fine processing.</p><span class="go"><a href="https://github.com/nxn0/vanishing-point" target="_blank" rel="noopener">repo ↗</a></span></li>
+<li class="row it"><h3>Linux From Scratch</h3><span class="no">03</span><span class="org">Linux · GCC · glibc · kernel</span><p>a bootable Linux system built from source, including a cross-compilation toolchain, custom kernel, bootloader, and init scripts.</p><span class="go"><a href="https://github.com/nxn0" target="_blank" rel="noopener">github ↗</a></span></li>
+<li class="row it"><h3>Pretty Pastel Pink</h3><span class="no">04</span><span class="org">Firefox theme · Mozilla Add-ons</span><p>a pastel pink Firefox theme published on Mozilla Add-ons.</p><span class="go"><a href="https://addons.mozilla.org/en-US/firefox/addon/pretty-pastel-pink" target="_blank" rel="noopener">add-on ↗</a></span></li>
+<li class="row it"><h3>KamKontroller</h3><span class="no">05</span><span class="org">Qt 6 · C++ · V4L2 · FFmpeg</span><p>a desktop camera app for discovering V4L2 devices, previewing video, recording, capturing photos, creating timelapses, and adjusting camera controls.</p><span class="go"><a href="https://github.com/nxn0/kamkontroller" target="_blank" rel="noopener">repo ↗</a></span></li>
+<li class="row it"><h3>game-recommender-3000</h3><span class="no">06</span><span class="org">Python · logistic regression</span><p>a game recommendation system using logistic regression, because why not?</p><span class="go"><a href="https://github.com/nxn0/game-recommender-3000" target="_blank" rel="noopener">repo ↗</a></span></li>
+</ol>
+</section>
+
+<section class="pg" id="p-contact" data-n="contact">
+<h2 class="it">contact <em>me</em></h2>
+<p class="it">say hello — about systems, security, or a project worth building.</p>
+<div class="links it">
+<a href="https://linkedin.com/in/nxn0" target="_blank" rel="noopener"><span>linkedin</span><small>in/nxn0 ↗</small></a>
+<a href="https://github.com/nxn0" target="_blank" rel="noopener"><span>github</span><small>nxn0 ↗</small></a>
 <a href="mailto:nandana.rajan.r@gmail.com"><span>email</span><small>nandana.rajan.r@gmail.com ↗</small></a>
-<div class="row2"><span>discord</span><small>nxndona</small></div>
+<div class="r2"><span>discord</span><small>nxndona</small></div>
 </div>
-<footer class="lbl rv"><span>© 2026 nandana</span><span>i log. i build. i exist.</span></footer>
-</div>
+<p class="lbl it" style="margin-top:2.4rem">i log. i build. i exist.</p>
 </section>
+</aside>
 
-</main>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const F={N:["█   █","██  █","█ █ █","█  ██","█   █"],A:[" ███ ","█   █","█████","█   █","█   █"],D:["████ ","█   █","█   █","█   █","████ "]};
-const NAME=[0,1,2,3,4].map(r=>[...'NANDANA'].map(c=>F[c][r]).join(' ')).join('\n');
-/* name: pixels resolve out of noise, left to right */
-const nm=$('#name');
-nm.textContent=NAME.replace(/█/g,' ');
-function decode(){
-  if(RM){nm.textContent=NAME;return}
-  const rows=NAME.split('\n'),G='░▒▓',st=rows.map((r,y)=>[...r].map((c,x)=>x*15+y*55+Math.random()*260)),t0=performance.now();
-  const f=now=>{const t=now-t0;let live=false;
-    nm.textContent=rows.map((r,y)=>[...r].map((c,x)=>{const s=st[y][x];
-      if(t<s){live=true;return ' '}
-      if(t<s+280){live=true;return c==='█'||Math.random()<.3?G[Math.random()*3|0]:' '}
-      return c}).join('')).join('\n');
-    if(live)requestAnimationFrame(f)};
-  requestAnimationFrame(f)}
-setTimeout(decode,350);
-/* labels: characters scramble then lock in */
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,root=document.documentElement,body=document.body;
 const CH='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/+#';
 function scr(el,txt){
   if(RM){el.textContent=txt;return}
   cancelAnimationFrame(el._r);
-  const n=txt.length,t0=performance.now(),D=Math.min(1100,300+n*24);
+  const n=txt.length,t0=performance.now(),D=Math.min(900,260+n*26);
   const f=now=>{const p=Math.min(1,(now-t0)/D)*(n+5);let o='';
     for(let i=0;i<n;i++){const c=txt[i];o+=c===' '||p>i+5?c:p>i?CH[Math.random()*CH.length|0]:' '}
     el.textContent=o;if(p<n+5)el._r=requestAnimationFrame(f)};
   el._r=requestAnimationFrame(f)}
-$$('[data-scr]').forEach(e=>{e.dataset.t=e.textContent;e.textContent=' '});
-/* stagger list rows */
-$$('.list').forEach(l=>[...l.children].forEach((r,i)=>r.style.setProperty('--d',(i*.08).toFixed(2)+'s')));
-/* reveal */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;t.classList.add('in');io.unobserve(t);
-  if(t.dataset.t)setTimeout(()=>scr(t,t.dataset.t),parseFloat(getComputedStyle(t).getPropertyValue('--d'))*1e3||0)}),{threshold:.15,rootMargin:'0px 0px -6% 0px'});
-$$('.rv,.mask,.rule').forEach(e=>io.observe(e));
-/* scroll: hero dissolves upward, background dims */
-const secs=$$('.sec'),root=document.documentElement,hero=$('.hero');let tick=0;
-const onScroll=()=>{tick=0;const y=scrollY,h=innerHeight;
-  root.style.setProperty('--dim',(.5+.38*Math.min(1,y/h)).toFixed(3));
-  if(!RM)hero.style.setProperty('--x',Math.min(1,Math.max(0,y/(h*.85))).toFixed(3))};
-onScroll();addEventListener('scroll',()=>{if(!tick)tick=requestAnimationFrame(onScroll)},{passive:true});
-/* section counter */
-const cnt=$('#cnt'),sn=$('#sn'),nav=$$('.bar nav a');
-const io2=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const i=secs.indexOf(e.target);
-  scr(cnt,String(i+1).padStart(2,'0'));scr(sn,e.target.dataset.n);nav.forEach((a,k)=>a.classList.toggle('on',k===i-1))}),{rootMargin:'-50% 0px -50% 0px'});
-secs.forEach(s=>io2.observe(s));
+/* entrance: corners materialise, name decodes */
+root.style.setProperty('--dim','.32');
+requestAnimationFrame(()=>requestAnimationFrame(()=>body.classList.add('ready')));
+$$('[data-scr]').forEach(e=>{const t=e.textContent;e.textContent=' ';setTimeout(()=>scr(e,t),250)});
+/* clock */
+const clk=$('#clk'),tick=()=>{try{clk.textContent=new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit'})}catch(e){}};
+tick();setInterval(tick,15000);
+/* drawer, driven by the URL hash */
+const panel=$('#panel'),sn=$('#sn'),nav=$$('.tr a');let cur='';
+function show(){
+  const id=location.hash.slice(1),pg=id&&$('#p-'+id);
+  nav.forEach(a=>a.classList.toggle('on',a.hash==='#'+id&&!!pg));
+  if(!pg){ if(cur){cur='';panel.classList.add('shut');body.classList.remove('open');panel.setAttribute('aria-hidden','true');root.style.setProperty('--dim','.32');scr(sn,'index');
+      setTimeout(()=>{if(!cur)$$('.pg').forEach(p=>p.classList.remove('cur-pg','in'))},700)} return}
+  if(id===cur)return;cur=id;
+  panel.classList.remove('shut');body.classList.add('open');panel.setAttribute('aria-hidden','false');root.style.setProperty('--dim','.8');scr(sn,pg.dataset.n);
+  $$('.pg').forEach(p=>p.classList.remove('cur-pg','in'));
+  pg.classList.add('cur-pg');[...pg.querySelectorAll('.it')].forEach((e,i)=>e.style.setProperty('--d',(.25+i*.07).toFixed(2)+'s'));
+  panel.scrollTop=0;requestAnimationFrame(()=>requestAnimationFrame(()=>pg.classList.add('in')));
+}
+const home=()=>{history.pushState('',document.title,location.pathname+location.search);show()};
+addEventListener('hashchange',show);show();
+nav.forEach(a=>a.addEventListener('click',e=>{if(a.classList.contains('on')){e.preventDefault();home()}}));
+$('.nm').addEventListener('click',e=>{e.preventDefault();home()});
+$('.x').addEventListener('click',home);$('#veil').addEventListener('click',home);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&cur)home()});
 </script>
 <script src="assets/room-bg.js?v=4"></script>
 </body>
