@@ -1,237 +1,1082 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Nandana Rajan .R (@nxn0) — portfolio</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300&family=Playfair+Display:ital@1&family=VT323&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#000;--fg:#fff;--dim:rgba(255,255,255,.62);--line:rgba(255,255,255,.2);
---body:'Inter',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;--title:Arial,Helvetica,sans-serif;
---fancy:'Playfair Display',Georgia,'Times New Roman',serif;--mono:ui-monospace,Menlo,Consolas,'Courier New',monospace;
-color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-*,*::before,*::after{box-sizing:inherit}
-html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px);background:var(--bg)}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-weight:300;line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-em{font-family:var(--fancy);font-style:italic;font-weight:400}
-a{color:inherit}
-#bg{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:0;pointer-events:none;overflow:hidden;background:#07090e}
-#stage{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);--px:4px;--ar:1.7778;width:max(100vw,calc(100vh * var(--ar)));height:max(100vh,calc(100vw / var(--ar)));width:max(100vw,calc(100lvh * var(--ar)));height:max(100lvh,calc(100vw / var(--ar)))}
-#px{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
-#stage .g{position:absolute;border-radius:50%;mix-blend-mode:screen;filter:blur(calc(var(--px)*3));will-change:opacity}
-.g-crt{background:radial-gradient(closest-side,rgba(150,195,255,.42),rgba(110,150,235,.16) 55%,transparent);animation:flick 3.7s steps(1) infinite}
-.g-teal{background:radial-gradient(closest-side,rgba(120,185,230,.32),rgba(80,130,200,.12) 55%,transparent);animation:flick 4.6s steps(1) infinite}
-.g-tank{background:radial-gradient(closest-side,rgba(110,170,240,.32),rgba(60,110,190,.12) 60%,transparent);animation:breathe 7s ease-in-out infinite}
-.g-lamp{border-radius:40% 40% 50% 50%/25% 25% 75% 75%;background:radial-gradient(60% 80% at 50% 8%,rgba(205,215,255,.38),rgba(150,165,230,.12) 60%,transparent);animation:breathe 9s ease-in-out infinite}
-.g-win{border-radius:24%;background:radial-gradient(closest-side,rgba(170,195,245,.28),rgba(120,150,220,.1) 60%,transparent);animation:breathe 12s ease-in-out infinite}
-.term{position:absolute;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;font-family:'VT323',ui-monospace,monospace;font-size:calc(var(--px)*2.6);line-height:1.02;color:#b4d6fa;text-shadow:0 0 calc(var(--px)*.8) rgba(110,170,255,.85);white-space:pre;opacity:.92;animation:flick 3.7s steps(1) infinite;-webkit-font-smoothing:none;font-smooth:never}
-.term::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(transparent 0 calc(var(--px)*.5),rgba(4,8,16,.35) calc(var(--px)*.5) var(--px))}
-.term div:first-child{opacity:.55}.term .cur::after{content:'\2588';animation:blink 1s steps(1) infinite}
-@keyframes flick{0%{opacity:.9}11%{opacity:.74}12%{opacity:.96}37%{opacity:.84}38%{opacity:.58}39%{opacity:.9}64%{opacity:.8}81%{opacity:.97}}
-@keyframes breathe{0%,100%{opacity:.75}50%{opacity:1}}
-#scrim{position:absolute;inset:0;opacity:var(--dim,.5);background:radial-gradient(130% 95% at 50% 38%,rgba(7,6,12,.2),rgba(7,6,12,.75)),linear-gradient(90deg,rgba(7,6,12,.55),rgba(7,6,12,0) 65%)}
-/* ───────── text layer: corners + drawer ───────── */
-:root{--mute:rgba(255,255,255,.74);--faint:rgba(255,255,255,.48);--hair:rgba(255,255,255,.16);--e:cubic-bezier(.16,1,.3,1);--gut:clamp(18px,3.2vw,44px)}
-html,body{height:100%;overflow:hidden}
-::selection{background:#fff;color:#05070b}
-a:focus-visible,button:focus-visible{outline:1px solid #fff;outline-offset:4px}
-#scrim{transition:opacity 1.2s var(--e)}
-p{margin:0;color:var(--mute);line-height:1.7}
-p em{color:var(--fg)}
-h2,h3{font-family:var(--title);font-weight:700;letter-spacing:-.02em;margin:0;line-height:1.1}
-.lbl{display:block;font-family:var(--mono);font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--faint)}
-/* corners */
-.c{position:fixed;z-index:4;max-width:min(360px,calc(50vw - var(--gut)*1.5));transition:opacity .9s var(--e),filter .9s var(--e),transform .9s var(--e)}
-.c::before{content:'';position:absolute;inset:-60px -80px;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,rgba(4,6,10,.55),transparent)}
-.tl{left:var(--gut);top:calc(var(--gut) + env(safe-area-inset-top,0px))}
-.tr{right:var(--gut);top:calc(var(--gut) + env(safe-area-inset-top,0px));text-align:right}
-.bl{left:var(--gut);bottom:calc(var(--gut) + env(safe-area-inset-bottom,0px))}
-.br{right:var(--gut);bottom:calc(var(--gut) + env(safe-area-inset-bottom,0px));text-align:right}
-.nm{display:block;font-family:var(--title);font-weight:700;font-size:.95rem;letter-spacing:-.01em;text-decoration:none;color:var(--fg);margin-bottom:.4rem;white-space:nowrap}
-.tr nav{display:flex;flex-direction:column;align-items:flex-end;gap:.35rem}
-.tr a{position:relative;font-family:var(--mono);font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;text-decoration:none;color:var(--mute);padding:2px 0;transition:color .4s}
-.tr a::before{content:'';position:absolute;right:calc(100% + 10px);top:50%;width:18px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .6s var(--e)}
-.tr a:hover,.tr a.on{color:var(--fg)}
-.tr a:hover::before,.tr a.on::before{transform:scaleX(1)}
-.bl p{font-size:.86rem;line-height:1.5;color:var(--fg);max-width:30ch;margin-bottom:.5rem}
-.cur{animation:blink 1.1s steps(1) infinite;font-family:var(--mono)}
-@keyframes blink{50%{opacity:0}}
-.br .lbl+.lbl{margin-top:.35rem}
-.br b{font-weight:400;color:var(--fg)}
-/* load-in */
-.ld{opacity:0;filter:blur(6px);transform:translate3d(0,8px,0);transition:opacity 1.4s var(--e) var(--d,0s),filter 1.4s var(--e) var(--d,0s),transform 1.4s var(--e) var(--d,0s)}
-.ready .ld{opacity:1;filter:none;transform:none}
-/* when a drawer is open the non-nav corners recede */
-.open .bl,.open .br{opacity:.0;filter:blur(4px)}
-.open .tl{opacity:.0;filter:blur(4px);pointer-events:none}
-/* drawer */
-#veil{position:fixed;inset:0;z-index:2;cursor:crosshair;display:none}
-.open #veil{display:block}
-#panel{position:fixed;z-index:3;top:0;bottom:0;left:0;width:min(640px,100%);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;
-padding:calc(var(--gut) + env(safe-area-inset-top,0px) + 8px) clamp(24px,4vw,56px) calc(var(--gut) + 40px);background:rgba(5,7,11,.78);
-clip-path:inset(0 100% 0 0);transition:clip-path 1.1s var(--e);visibility:hidden}
-#panel::-webkit-scrollbar{display:none}
-#panel::after{content:'';position:fixed;top:0;bottom:0;left:min(640px,100%);width:1px;background:var(--hair)}
-.open #panel{clip-path:inset(0);visibility:visible}
-#panel.shut{transition:clip-path .7s var(--e),visibility 0s .7s}
-.x{all:unset;cursor:pointer;font-family:var(--mono);font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--faint);transition:color .4s}
-.x:hover{color:var(--fg)}
-.pg{display:none}.pg.cur-pg{display:block}
-.pg h2{font-size:clamp(2.4rem,6vw,4.2rem);letter-spacing:-.045em;line-height:.95;margin:clamp(2.5rem,9vh,5rem) 0 2rem}
-.pg h2 em{font-weight:400;letter-spacing:-.02em}
-.it{opacity:0;filter:blur(8px);transform:translate3d(-14px,0,0);transition:opacity 1.1s var(--e),filter 1.1s var(--e),transform 1.1s var(--e);transition-delay:var(--d,0s)}
-.pg.in .it{opacity:1;filter:none;transform:none}
-.pg .lead{font-size:1.12rem;line-height:1.55;color:var(--fg);margin-bottom:1.4rem}
-.pg p+p{margin-top:1rem}
-.pg p{font-size:.92rem}
-.stack{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem 2rem;margin:2.4rem 0 0;padding-top:1.4rem;border-top:1px solid var(--hair)}
-.stack dt{font-family:var(--mono);font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;color:var(--faint);margin-bottom:.5rem}
-.stack dd{margin:0;font-size:.86rem;line-height:1.8;color:var(--mute)}
-/* rows (experience + work) */
-.list{list-style:none;margin:0 -1rem;padding:0;border-top:1px solid var(--hair)}
-.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.5rem 1rem;padding:1.3rem 1rem;border-bottom:1px solid var(--hair);background:linear-gradient(#fff,#fff) 0 0/1px 0% no-repeat,rgba(255,255,255,0);transition:opacity 1.1s var(--e) var(--d,0s),filter 1.1s var(--e) var(--d,0s),transform 1.1s var(--e) var(--d,0s),background .6s var(--e)}
-.row .no{font-family:var(--mono);font-size:.6rem;letter-spacing:.18em;color:var(--faint);grid-column:2;grid-row:1;text-align:right;transition:color .4s}
-.row h3{font-size:1.05rem;color:var(--fg);grid-column:1;transition:transform .6s var(--e)}
-.row .org{grid-column:1/-1;font-family:var(--mono);font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);transition:color .4s}
-.row p{grid-column:1/-1;font-size:.86rem;line-height:1.6;color:var(--mute);transition:color .4s}
-.row .go{grid-column:1/-1;display:flex;gap:1.4rem;font-family:var(--mono);font-size:.6rem;letter-spacing:.18em;text-transform:uppercase}
-.row .go a{color:var(--mute);text-decoration:none;border-bottom:1px solid var(--hair);padding-bottom:2px;transition:color .4s,border-color .4s}
-@media(hover:hover){
-.row:hover{background:linear-gradient(#fff,#fff) 0 0/1px 100% no-repeat,rgba(255,255,255,.035)}
-.row:hover h3{transform:translateX(.5rem)}
-.row:hover p,.row:hover .no,.row:hover .org,.row:hover .go a{color:#fff}
-.row .go a:hover{border-color:#fff}}
-/* contact */
-.links a,.links .r2{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:1.1rem 0;border-bottom:1px solid var(--hair);text-decoration:none;font-family:var(--title);font-weight:700;font-size:clamp(1.4rem,3.4vw,2.1rem);letter-spacing:-.03em;line-height:1;transition:padding .6s var(--e),opacity .5s}
-.links{border-top:1px solid var(--hair);margin-top:1.6rem}
-.links small{font-family:var(--mono);font-size:.6rem;font-weight:400;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
-@media(hover:hover){.links:hover a,.links:hover .r2{opacity:.35}.links a:hover,.links .r2:hover{opacity:1;padding-left:1rem}}
-@media(max-width:600px){
-#scrim{background:linear-gradient(rgba(5,7,11,.35),rgba(5,7,11,0) 22%,rgba(5,7,11,0) 70%,rgba(5,7,11,.5))}
-.bl{max-width:62vw}.bl p{font-size:.8rem}
-#panel{background:rgba(5,7,11,.86);padding-top:calc(var(--gut) + env(safe-area-inset-top,0px) + 120px)}
-#panel::after{display:none}
-.open .tr{z-index:5}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.ld,.it{opacity:1;filter:none;transform:none}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Nandana Rajan .R (@nxn0) — portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300&family=Playfair+Display:ital@1&family=VT323&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #000;
+      --fg: #fff;
+      --dim: rgba(255, 255, 255, .62);
+      --line: rgba(255, 255, 255, .2);
+      --body: 'Inter', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+      --title: Arial, Helvetica, sans-serif;
+      --fancy: 'Playfair Display', Georgia, 'Times New Roman', serif;
+      --mono: ui-monospace, Menlo, Consolas, 'Courier New', monospace;
+      color-scheme: dark;
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: inherit;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: env(safe-area-inset-top, 0px);
+      background: var(--bg);
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--body);
+      font-weight: 300;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    em {
+      font-family: var(--fancy);
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    /* ───────── background: pixel room ───────── */
+
+    #bg {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100vh;
+      height: 100lvh;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background: #07090e;
+    }
+
+    #stage {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      --px: 4px;
+      --ar: 1.7778;
+      width: max(100vw, calc(100vh * var(--ar)));
+      height: max(100vh, calc(100vw / var(--ar)));
+      width: max(100vw, calc(100lvh * var(--ar)));
+      height: max(100lvh, calc(100vw / var(--ar)));
+    }
+
+    #px {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      image-rendering: pixelated;
+    }
+
+    #stage .g {
+      position: absolute;
+      border-radius: 50%;
+      mix-blend-mode: screen;
+      filter: blur(calc(var(--px) * 3));
+      will-change: opacity;
+    }
+
+    .g-crt {
+      background: radial-gradient(closest-side, rgba(150, 195, 255, .42), rgba(110, 150, 235, .16) 55%, transparent);
+      animation: flick 3.7s steps(1) infinite;
+    }
+
+    .g-teal {
+      background: radial-gradient(closest-side, rgba(120, 185, 230, .32), rgba(80, 130, 200, .12) 55%, transparent);
+      animation: flick 4.6s steps(1) infinite;
+    }
+
+    .g-tank {
+      background: radial-gradient(closest-side, rgba(110, 170, 240, .32), rgba(60, 110, 190, .12) 60%, transparent);
+      animation: breathe 7s ease-in-out infinite;
+    }
+
+    .g-lamp {
+      border-radius: 40% 40% 50% 50% / 25% 25% 75% 75%;
+      background: radial-gradient(60% 80% at 50% 8%, rgba(205, 215, 255, .38), rgba(150, 165, 230, .12) 60%, transparent);
+      animation: breathe 9s ease-in-out infinite;
+    }
+
+    .g-win {
+      border-radius: 24%;
+      background: radial-gradient(closest-side, rgba(170, 195, 245, .28), rgba(120, 150, 220, .1) 60%, transparent);
+      animation: breathe 12s ease-in-out infinite;
+    }
+
+    .term {
+      position: absolute;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      font-family: 'VT323', ui-monospace, monospace;
+      font-size: calc(var(--px) * 2.6);
+      line-height: 1.02;
+      color: #b4d6fa;
+      text-shadow: 0 0 calc(var(--px) * .8) rgba(110, 170, 255, .85);
+      white-space: pre;
+      opacity: .92;
+      animation: flick 3.7s steps(1) infinite;
+      -webkit-font-smoothing: none;
+      font-smooth: never;
+    }
+
+    .term::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(transparent 0 calc(var(--px) * .5), rgba(4, 8, 16, .35) calc(var(--px) * .5) var(--px));
+    }
+
+    .term div:first-child {
+      opacity: .55;
+    }
+
+    .term .cur::after {
+      content: '\2588';
+      animation: blink 1s steps(1) infinite;
+    }
+
+    @keyframes flick {
+      0%  { opacity: .9; }
+      11% { opacity: .74; }
+      12% { opacity: .96; }
+      37% { opacity: .84; }
+      38% { opacity: .58; }
+      39% { opacity: .9; }
+      64% { opacity: .8; }
+      81% { opacity: .97; }
+    }
+
+    @keyframes breathe {
+      0%, 100% { opacity: .75; }
+      50%      { opacity: 1; }
+    }
+
+    #scrim {
+      position: absolute;
+      inset: 0;
+      opacity: var(--dim, .5);
+      background:
+        radial-gradient(130% 95% at 50% 38%, rgba(7, 6, 12, .2), rgba(7, 6, 12, .75)),
+        linear-gradient(90deg, rgba(7, 6, 12, .55), rgba(7, 6, 12, 0) 65%);
+    }
+
+    /* ───────── text layer: corners + drawer ───────── */
+
+    :root {
+      --mute: rgba(255, 255, 255, .74);
+      --faint: rgba(255, 255, 255, .48);
+      --hair: rgba(255, 255, 255, .16);
+      --e: cubic-bezier(.16, 1, .3, 1);
+      --gut: clamp(18px, 3.2vw, 44px);
+    }
+
+    html,
+    body {
+      height: 100%;
+      overflow: hidden;
+    }
+
+    ::selection {
+      background: #fff;
+      color: #05070b;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 1px solid #fff;
+      outline-offset: 4px;
+    }
+
+    #scrim {
+      transition: opacity 1.2s var(--e);
+    }
+
+    p {
+      margin: 0;
+      color: var(--mute);
+      line-height: 1.7;
+    }
+
+    p em {
+      color: var(--fg);
+    }
+
+    h2,
+    h3 {
+      font-family: var(--title);
+      font-weight: 700;
+      letter-spacing: -.02em;
+      margin: 0;
+      line-height: 1.1;
+    }
+
+    .lbl {
+      display: block;
+      font-family: var(--mono);
+      font-size: .62rem;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--faint);
+    }
+
+    /* corners */
+
+    .c {
+      position: fixed;
+      z-index: 4;
+      max-width: min(360px, calc(50vw - var(--gut) * 1.5));
+      transition:
+        opacity .9s var(--e),
+        filter .9s var(--e),
+        transform .9s var(--e);
+    }
+
+    .c::before {
+      content: '';
+      position: absolute;
+      inset: -60px -80px;
+      z-index: -1;
+      pointer-events: none;
+      background: radial-gradient(closest-side, rgba(4, 6, 10, .55), transparent);
+    }
+
+    .tl {
+      left: var(--gut);
+      top: calc(var(--gut) + env(safe-area-inset-top, 0px));
+    }
+
+    .tr {
+      right: var(--gut);
+      top: calc(var(--gut) + env(safe-area-inset-top, 0px));
+      text-align: right;
+    }
+
+    .bl {
+      left: var(--gut);
+      bottom: calc(var(--gut) + env(safe-area-inset-bottom, 0px));
+    }
+
+    .br {
+      right: var(--gut);
+      bottom: calc(var(--gut) + env(safe-area-inset-bottom, 0px));
+      text-align: right;
+    }
+
+    .nm {
+      display: block;
+      font-family: var(--title);
+      font-weight: 700;
+      font-size: .95rem;
+      letter-spacing: -.01em;
+      text-decoration: none;
+      color: var(--fg);
+      margin-bottom: .4rem;
+      white-space: nowrap;
+    }
+
+    .tr nav {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: .35rem;
+    }
+
+    .tr a {
+      position: relative;
+      font-family: var(--mono);
+      font-size: .68rem;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--mute);
+      padding: 2px 0;
+      transition: color .4s;
+    }
+
+    .tr a::before {
+      content: '';
+      position: absolute;
+      right: calc(100% + 10px);
+      top: 50%;
+      width: 18px;
+      height: 1px;
+      background: currentColor;
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform .6s var(--e);
+    }
+
+    .tr a:hover,
+    .tr a.on {
+      color: var(--fg);
+    }
+
+    .tr a:hover::before,
+    .tr a.on::before {
+      transform: scaleX(1);
+    }
+
+    .bl p {
+      font-size: .86rem;
+      line-height: 1.5;
+      color: var(--fg);
+      max-width: 30ch;
+      margin-bottom: .5rem;
+    }
+
+    .cur {
+      animation: blink 1.1s steps(1) infinite;
+      font-family: var(--mono);
+    }
+
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+
+    .br .lbl + .lbl {
+      margin-top: .35rem;
+    }
+
+    .br b {
+      font-weight: 400;
+      color: var(--fg);
+    }
+
+    /* load-in */
+
+    .ld {
+      opacity: 0;
+      filter: blur(6px);
+      transform: translate3d(0, 8px, 0);
+      transition:
+        opacity 1.4s var(--e) var(--d, 0s),
+        filter 1.4s var(--e) var(--d, 0s),
+        transform 1.4s var(--e) var(--d, 0s);
+    }
+
+    .ready .ld {
+      opacity: 1;
+      filter: none;
+      transform: none;
+    }
+
+    /* when a drawer is open the non-nav corners recede */
+
+    .open .bl,
+    .open .br {
+      opacity: .0;
+      filter: blur(4px);
+    }
+
+    .open .tl {
+      opacity: .0;
+      filter: blur(4px);
+      pointer-events: none;
+    }
+
+    /* drawer */
+
+    #veil {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      cursor: crosshair;
+      display: none;
+    }
+
+    .open #veil {
+      display: block;
+    }
+
+    #panel {
+      position: fixed;
+      z-index: 3;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: min(640px, 100%);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      scrollbar-width: none;
+      padding:
+        calc(var(--gut) + env(safe-area-inset-top, 0px) + 8px)
+        clamp(24px, 4vw, 56px)
+        calc(var(--gut) + 40px);
+      background: rgba(5, 7, 11, .78);
+      clip-path: inset(0 100% 0 0);
+      transition: clip-path 1.1s var(--e);
+      visibility: hidden;
+    }
+
+    #panel::-webkit-scrollbar {
+      display: none;
+    }
+
+    #panel::after {
+      content: '';
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: min(640px, 100%);
+      width: 1px;
+      background: var(--hair);
+    }
+
+    .open #panel {
+      clip-path: inset(0);
+      visibility: visible;
+    }
+
+    #panel.shut {
+      transition:
+        clip-path .7s var(--e),
+        visibility 0s .7s;
+    }
+
+    .x {
+      all: unset;
+      cursor: pointer;
+      font-family: var(--mono);
+      font-size: .62rem;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--faint);
+      transition: color .4s;
+    }
+
+    .x:hover {
+      color: var(--fg);
+    }
+
+    .pg {
+      display: none;
+    }
+
+    .pg.cur-pg {
+      display: block;
+    }
+
+    .pg h2 {
+      font-size: clamp(2.4rem, 6vw, 4.2rem);
+      letter-spacing: -.045em;
+      line-height: .95;
+      margin: clamp(2.5rem, 9vh, 5rem) 0 2rem;
+    }
+
+    .pg h2 em {
+      font-weight: 400;
+      letter-spacing: -.02em;
+    }
+
+    .it {
+      opacity: 0;
+      filter: blur(8px);
+      transform: translate3d(-14px, 0, 0);
+      transition:
+        opacity 1.1s var(--e),
+        filter 1.1s var(--e),
+        transform 1.1s var(--e);
+      transition-delay: var(--d, 0s);
+    }
+
+    .pg.in .it {
+      opacity: 1;
+      filter: none;
+      transform: none;
+    }
+
+    .pg .lead {
+      font-size: 1.12rem;
+      line-height: 1.55;
+      color: var(--fg);
+      margin-bottom: 1.4rem;
+    }
+
+    .pg p + p {
+      margin-top: 1rem;
+    }
+
+    .pg p {
+      font-size: .92rem;
+    }
+
+    .stack {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.4rem 2rem;
+      margin: 2.4rem 0 0;
+      padding-top: 1.4rem;
+      border-top: 1px solid var(--hair);
+    }
+
+    .stack dt {
+      font-family: var(--mono);
+      font-size: .6rem;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--faint);
+      margin-bottom: .5rem;
+    }
+
+    .stack dd {
+      margin: 0;
+      font-size: .86rem;
+      line-height: 1.8;
+      color: var(--mute);
+    }
+
+    /* rows (experience + work) */
+
+    .list {
+      list-style: none;
+      margin: 0 -1rem;
+      padding: 0;
+      border-top: 1px solid var(--hair);
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: .5rem 1rem;
+      padding: 1.3rem 1rem;
+      border-bottom: 1px solid var(--hair);
+      background:
+        linear-gradient(#fff, #fff) 0 0 / 1px 0% no-repeat,
+        rgba(255, 255, 255, 0);
+      transition:
+        opacity 1.1s var(--e) var(--d, 0s),
+        filter 1.1s var(--e) var(--d, 0s),
+        transform 1.1s var(--e) var(--d, 0s),
+        background .6s var(--e);
+    }
+
+    .row .no {
+      font-family: var(--mono);
+      font-size: .6rem;
+      letter-spacing: .18em;
+      color: var(--faint);
+      grid-column: 2;
+      grid-row: 1;
+      text-align: right;
+      transition: color .4s;
+    }
+
+    .row h3 {
+      font-size: 1.05rem;
+      color: var(--fg);
+      grid-column: 1;
+      transition: transform .6s var(--e);
+    }
+
+    .row .org {
+      grid-column: 1 / -1;
+      font-family: var(--mono);
+      font-size: .6rem;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--faint);
+      transition: color .4s;
+    }
+
+    .row p {
+      grid-column: 1 / -1;
+      font-size: .86rem;
+      line-height: 1.6;
+      color: var(--mute);
+      transition: color .4s;
+    }
+
+    .row .go {
+      grid-column: 1 / -1;
+      display: flex;
+      gap: 1.4rem;
+      font-family: var(--mono);
+      font-size: .6rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    .row .go a {
+      color: var(--mute);
+      text-decoration: none;
+      border-bottom: 1px solid var(--hair);
+      padding-bottom: 2px;
+      transition: color .4s, border-color .4s;
+    }
+
+    @media (hover: hover) {
+      .row:hover {
+        background:
+          linear-gradient(#fff, #fff) 0 0 / 1px 100% no-repeat,
+          rgba(255, 255, 255, .035);
+      }
+
+      .row:hover h3 {
+        transform: translateX(.5rem);
+      }
+
+      .row:hover p,
+      .row:hover .no,
+      .row:hover .org,
+      .row:hover .go a {
+        color: #fff;
+      }
+
+      .row .go a:hover {
+        border-color: #fff;
+      }
+    }
+
+    /* contact */
+
+    .links a,
+    .links .r2 {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      padding: 1.1rem 0;
+      border-bottom: 1px solid var(--hair);
+      text-decoration: none;
+      font-family: var(--title);
+      font-weight: 700;
+      font-size: clamp(1.4rem, 3.4vw, 2.1rem);
+      letter-spacing: -.03em;
+      line-height: 1;
+      transition: padding .6s var(--e), opacity .5s;
+    }
+
+    .links {
+      border-top: 1px solid var(--hair);
+      margin-top: 1.6rem;
+    }
+
+    .links small {
+      font-family: var(--mono);
+      font-size: .6rem;
+      font-weight: 400;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--faint);
+    }
+
+    @media (hover: hover) {
+      .links:hover a,
+      .links:hover .r2 {
+        opacity: .35;
+      }
+
+      .links a:hover,
+      .links .r2:hover {
+        opacity: 1;
+        padding-left: 1rem;
+      }
+    }
+
+    /* phones */
+
+    @media (max-width: 600px) {
+      #scrim {
+        background: linear-gradient(rgba(5, 7, 11, .35), rgba(5, 7, 11, 0) 22%, rgba(5, 7, 11, 0) 70%, rgba(5, 7, 11, .5));
+      }
+
+      .bl {
+        max-width: 62vw;
+      }
+
+      .bl p {
+        font-size: .8rem;
+      }
+
+      #panel {
+        background: rgba(5, 7, 11, .86);
+        padding-top: calc(var(--gut) + env(safe-area-inset-top, 0px) + 120px);
+      }
+
+      #panel::after {
+        display: none;
+      }
+
+      .open .tr {
+        z-index: 5;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation: none !important;
+        transition: none !important;
+      }
+
+      .ld,
+      .it {
+        opacity: 1;
+        filter: none;
+        transform: none;
+      }
+    }
+  </style>
 </head>
 <body>
-<div id="bg" aria-hidden="true"><div id="stage"><canvas id="px"></canvas></div><div id="scrim"></div></div>
+  <div id="bg" aria-hidden="true">
+    <div id="stage">
+      <canvas id="px"></canvas>
+    </div>
+    <div id="scrim"></div>
+  </div>
 
-<header class="c tl">
-<a class="nm ld" href="#" data-scr>R. Nandana Rajan</a>
-<span class="lbl ld" style="--d:.15s">· @nxn0 · </span>
-</header>
-<div class="c tr">
-<nav aria-label="sections">
-<a class="ld" style="--d:.3s" href="#about">about</a>
-<a class="ld" style="--d:.38s" href="#experience">experience</a>
-<a class="ld" style="--d:.46s" href="#work">work</a>
-<a class="ld" style="--d:.54s" href="#contact">contact</a>
-</nav>
-</div>
-<div class="c bl">
-<p class="ld" style="--d:.7s">i <em>C</em> better than java. low-level kid with hyperpop in her ears.<span class="cur">_</span></p>
-<span class="lbl ld" style="--d:.8s">thiruvananthapuram, in</span>
-</div>
-<div class="c br">
-<span class="lbl ld" style="--d:.9s"><b id="clk">--:--</b> <b>ist</b> · © 2026</span>
-</div>
+  <header class="c tl">
+    <a class="nm ld" href="#" data-scr>R. Nandana Rajan</a>
+    <span class="lbl ld" style="--d:.15s">· @nxn0 · </span>
+  </header>
 
-<div id="veil" aria-hidden="true"></div>
-<aside id="panel" aria-hidden="true" aria-label="details">
-<button class="x" type="button">close ✕</button>
+  <div class="c tr">
+    <nav aria-label="sections">
+      <a class="ld" style="--d:.3s" href="#about">about</a>
+      <a class="ld" style="--d:.38s" href="#experience">experience</a>
+      <a class="ld" style="--d:.46s" href="#work">work</a>
+      <a class="ld" style="--d:.54s" href="#contact">contact</a>
+    </nav>
+  </div>
 
-<section class="pg" id="p-about" data-n="about">
-<h2 class="it">about <em>me</em></h2>
-<p class="lead it">i'm pursuing a Diploma in Computer Science and Engineering at LBS Institute of Technology for Women in Thiruvananthapuram (2024–present), working across <em>low-level systems</em>, applied machine learning, and security testing.</p>
-<p class="it">i <em>C</em> better than java. terminal person, systems builder, and hyperpop listener. my QA and security internship at C-DIT included Selenium automation and an audit that documented 17 functional and security vulnerabilities.</p>
-<p class="it">from Linux From Scratch and bare-metal unikernels to private, on-device audio analysis: i like understanding what happens <em>beneath the interface</em>.</p>
-<dl class="stack it">
-<div><dt>languages</dt><dd>C · Python · Java<br>HTML / CSS / JS</dd></div>
-<div><dt>frameworks · ml</dt><dd>Django · Celery / Redis<br>ONNX Runtime · Wav2Vec2</dd></div>
-<div><dt>systems</dt><dd>Linux shell · Arch / Gentoo / LFS<br>Unikraft · KVM / QEMU<br>GCC / Vim · ESP8266</dd></div>
-<div><dt>security · qa</dt><dd>Selenium POM · OWASP ZAP<br>Burp Suite · Nikto / Nmap</dd></div>
-</dl>
-</section>
+  <div class="c bl">
+    <p class="ld" style="--d:.7s">i <em>C</em> better than java. low-level kid with hyperpop in her ears.<span class="cur">_</span></p>
+    <span class="lbl ld" style="--d:.8s">thiruvananthapuram, in</span>
+  </div>
 
-<section class="pg" id="p-experience" data-n="experience">
-<h2 class="it">experi<em>ence</em></h2>
-<ol class="list">
-<li class="row it"><h3>QA testing &amp; security assessment intern</h3><span class="no">05—06·26</span><span class="org">C-DIT · Thiruvananthapuram</span><p>Built a modular Python Selenium suite using Page Object Model patterns and audited an eTicket portal with Nikto, Burp Suite, OWASP ZAP, Metasploit, Nmap, and Whois. Documented 17 findings.</p></li>
-<li class="row it"><h3>Embedded systems &amp; IoT intern</h3><span class="no">05—06·25</span><span class="org">Keltron Knowledge Centre</span><p>Worked on microcontroller output logic and hardware state management, integrating ESP8266 peripherals with remote control and telemetry through Blynk.</p></li>
-<li class="row it"><h3>Machine learning intern</h3><span class="no">02—03·25</span><span class="org">LBS Centre for Science &amp; Technology · 30-hour intensive</span><p>Built data preprocessing and feature engineering pipelines with Python, Pandas, and scikit-learn, then evaluated Logistic Regression, KNN, and SVM models.</p></li>
-<li class="row it"><h3>Diploma in Computer Science &amp; Engineering</h3><span class="no">2024—now</span><span class="org">LBSITW · Thiruvananthapuram</span><p>Studies include operating systems, data structures in C, computer networks, and full-stack engineering. Earlier education: Govt. Girls HSS, Cotton Hill.</p></li>
-</ol>
-</section>
+  <div class="c br">
+    <span class="lbl ld" style="--d:.9s"><b id="clk">--:--</b> <b>ist</b> · © 2026</span>
+  </div>
 
-<section class="pg" id="p-work" data-n="work">
-<h2 class="it">my <em>projects</em></h2>
-<ol class="list">
-<li class="row it"><h3>Aegis</h3><span class="no">01</span><span class="org">deepfake voice detector · Android · Wav2Vec2 · ONNX Runtime</span><p>a privacy-first Android app that checks post-call recordings for synthetic voices, processing audio locally as 16 kHz PCM with Wav2Vec2 and ONNX Runtime.</p><span class="go"><a href="https://github.com/nxn0/aegis" target="_blank" rel="noopener">repo ↗</a><a href="https://github.com/nxn0/aegis/releases/tag/1.0.0" target="_blank" rel="noopener">apk v1.0 ↗</a></span></li>
-<li class="row it"><h3>Vanishing Point</h3><span class="no">02</span><span class="org">Python · Django · Celery · Redis</span><p>a library management platform with catalog and checkout workflows, payment verification, and background overdue-fine processing.</p><span class="go"><a href="https://github.com/nxn0/vanishing-point" target="_blank" rel="noopener">repo ↗</a></span></li>
-<li class="row it"><h3>Linux From Scratch</h3><span class="no">03</span><span class="org">Linux · GCC · glibc · kernel</span><p>a bootable Linux system built from source, including a cross-compilation toolchain, custom kernel, bootloader, and init scripts.</p><span class="go"><a href="https://github.com/nxn0" target="_blank" rel="noopener">github ↗</a></span></li>
-<li class="row it"><h3>Pretty Pastel Pink</h3><span class="no">04</span><span class="org">Firefox theme · Mozilla Add-ons</span><p>a pastel pink Firefox theme published on Mozilla Add-ons.</p><span class="go"><a href="https://addons.mozilla.org/en-US/firefox/addon/pretty-pastel-pink" target="_blank" rel="noopener">add-on ↗</a></span></li>
-<li class="row it"><h3>KamKontroller</h3><span class="no">05</span><span class="org">Qt 6 · C++ · V4L2 · FFmpeg</span><p>a desktop camera app for discovering V4L2 devices, previewing video, recording, capturing photos, creating timelapses, and adjusting camera controls.</p><span class="go"><a href="https://github.com/nxn0/kamkontroller" target="_blank" rel="noopener">repo ↗</a></span></li>
-<li class="row it"><h3>game-recommender-3000</h3><span class="no">06</span><span class="org">Python · logistic regression</span><p>a game recommendation system using logistic regression, because why not?</p><span class="go"><a href="https://github.com/nxn0/game-recommender-3000" target="_blank" rel="noopener">repo ↗</a></span></li>
-</ol>
-</section>
+  <div id="veil" aria-hidden="true"></div>
 
-<section class="pg" id="p-contact" data-n="contact">
-<h2 class="it">contact <em>me</em></h2>
-<p class="it">say hello — about systems, security, or a project worth building.</p>
-<div class="links it">
-<a href="https://linkedin.com/in/nxn0" target="_blank" rel="noopener"><span>linkedin</span><small>in/nxn0 ↗</small></a>
-<a href="https://github.com/nxn0" target="_blank" rel="noopener"><span>github</span><small>nxn0 ↗</small></a>
-<a href="mailto:nandana.rajan.r@gmail.com"><span>email</span><small>nandana.rajan.r@gmail.com ↗</small></a>
-<div class="r2"><span>discord</span><small>nxndona</small></div>
-</div>
-<p class="lbl it" style="margin-top:2.4rem">i log. i build. i exist.</p>
-</section>
-</aside>
+  <aside id="panel" aria-hidden="true" aria-label="details">
+    <button class="x" type="button">close ✕</button>
 
-<script>
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,root=document.documentElement,body=document.body;
-const CH='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/+#';
-function scr(el,txt){
-  if(!el)return;
-  if(RM){el.textContent=txt;return}
-  cancelAnimationFrame(el._r);
-  const n=txt.length,t0=performance.now(),D=Math.min(900,260+n*26);
-  const f=now=>{const p=Math.min(1,(now-t0)/D)*(n+5);let o='';
-    for(let i=0;i<n;i++){const c=txt[i];o+=c===' '||p>i+5?c:p>i?CH[Math.random()*CH.length|0]:' '}
-    el.textContent=o;if(p<n+5)el._r=requestAnimationFrame(f)};
-  el._r=requestAnimationFrame(f)}
-/* entrance: corners materialise, name decodes */
-root.style.setProperty('--dim','.32');
-requestAnimationFrame(()=>requestAnimationFrame(()=>body.classList.add('ready')));
-$$('[data-scr]').forEach(e=>{const t=e.textContent;e.textContent=' ';setTimeout(()=>scr(e,t),250)});
-/* clock */
-const clk=$('#clk'),tick=()=>{try{clk.textContent=new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit'})}catch(e){}};
-tick();setInterval(tick,15000);
-/* drawer, driven by the URL hash */
-const panel=$('#panel'),sn=$('#sn'),nav=$$('.tr a');let cur='';
-function show(){
-  const id=location.hash.slice(1),pg=id&&$('#p-'+id);
-  nav.forEach(a=>a.classList.toggle('on',a.hash==='#'+id&&!!pg));
-  if(!pg){ if(cur){cur='';panel.classList.add('shut');body.classList.remove('open');panel.setAttribute('aria-hidden','true');root.style.setProperty('--dim','.32');scr(sn,'index');
-      setTimeout(()=>{if(!cur)$$('.pg').forEach(p=>p.classList.remove('cur-pg','in'))},700)} return}
-  if(id===cur)return;cur=id;
-  panel.classList.remove('shut');body.classList.add('open');panel.setAttribute('aria-hidden','false');root.style.setProperty('--dim','.8');scr(sn,pg.dataset.n);
-  $$('.pg').forEach(p=>p.classList.remove('cur-pg','in'));
-  pg.classList.add('cur-pg');[...pg.querySelectorAll('.it')].forEach((e,i)=>e.style.setProperty('--d',(.25+i*.07).toFixed(2)+'s'));
-  panel.scrollTop=0;requestAnimationFrame(()=>requestAnimationFrame(()=>pg.classList.add('in')));
-}
-const home=()=>{history.pushState('',document.title,location.pathname+location.search);show()};
-addEventListener('hashchange',show);show();
-nav.forEach(a=>a.addEventListener('click',e=>{if(a.classList.contains('on')){e.preventDefault();home()}}));
-$('.nm').addEventListener('click',e=>{e.preventDefault();home()});
-$('.x').addEventListener('click',home);$('#veil').addEventListener('click',home);
-addEventListener('keydown',e=>{if(e.key==='Escape'&&cur)home()});
-</script>
-<script src="assets/room-bg.js?v=4"></script>
+    <!-- about -->
+    <section class="pg" id="p-about" data-n="about">
+      <h2 class="it">about <em>me</em></h2>
+      <p class="lead it">
+        i'm pursuing a Diploma in Computer Science and Engineering at LBS Institute of Technology for Women in Thiruvananthapuram (2024–present),
+        working across <em>low-level systems</em>, applied machine learning, and security testing.
+      </p>
+      <p class="it">
+        i <em>C</em> better than java. terminal person, systems builder, and hyperpop listener. my QA and security internship at C-DIT included
+        Selenium automation and an audit that documented 17 functional and security vulnerabilities.
+      </p>
+      <p class="it">
+        from Linux From Scratch and bare-metal unikernels to private, on-device audio analysis: i like understanding what happens <em>beneath the interface</em>.
+      </p>
+      <dl class="stack it">
+        <div>
+          <dt>languages</dt>
+          <dd>C · Python · Java<br>HTML / CSS / JS</dd>
+        </div>
+        <div>
+          <dt>frameworks · ml</dt>
+          <dd>Django · Celery / Redis<br>ONNX Runtime · Wav2Vec2</dd>
+        </div>
+        <div>
+          <dt>systems</dt>
+          <dd>Linux shell · Arch / Gentoo / LFS<br>Unikraft · KVM / QEMU<br>GCC / Vim · ESP8266</dd>
+        </div>
+        <div>
+          <dt>security · qa</dt>
+          <dd>Selenium POM · OWASP ZAP<br>Burp Suite · Nikto / Nmap</dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- experience -->
+    <section class="pg" id="p-experience" data-n="experience">
+      <h2 class="it">experience</h2>
+      <ol class="list">
+        <li class="row it">
+          <h3>QA testing &amp; security assessment intern</h3>
+          <span class="no">05—06·26</span>
+          <span class="org">C-DIT · Thiruvananthapuram</span>
+          <p>
+            Built a modular Python Selenium suite using Page Object Model patterns and audited an eTicket portal with Nikto, Burp Suite,
+            OWASP ZAP, Metasploit, Nmap, and Whois. Documented 17 findings.
+          </p>
+        </li>
+        <li class="row it">
+          <h3>Embedded systems &amp; IoT intern</h3>
+          <span class="no">05—06·25</span>
+          <span class="org">Keltron Knowledge Centre</span>
+          <p>
+            Worked on microcontroller output logic and hardware state management, integrating ESP8266 peripherals with remote control
+            and telemetry through Blynk.
+          </p>
+        </li>
+        <li class="row it">
+          <h3>Machine learning intern</h3>
+          <span class="no">02—03·25</span>
+          <span class="org">LBS Centre for Science &amp; Technology · 30-hour intensive</span>
+          <p>
+            Built data preprocessing and feature engineering pipelines with Python, Pandas, and scikit-learn, then evaluated
+            Logistic Regression, KNN, and SVM models.
+          </p>
+        </li>
+        <li class="row it">
+          <h3>Diploma in Computer Science &amp; Engineering</h3>
+          <span class="no">2024—now</span>
+          <span class="org">LBSITW · Thiruvananthapuram</span>
+          <p>
+            Studies include operating systems, data structures in C, computer networks, and full-stack engineering.
+            Earlier education: Govt. Girls HSS, Cotton Hill.
+          </p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- work -->
+    <section class="pg" id="p-work" data-n="work">
+      <h2 class="it">my <em>projects</em></h2>
+      <ol class="list">
+        <li class="row it">
+          <h3>Aegis</h3>
+          <span class="no">01</span>
+          <span class="org">deepfake voice detector · Android · Wav2Vec2 · ONNX Runtime</span>
+          <p>
+            a privacy-first Android app that checks post-call recordings for synthetic voices, processing audio locally as 16 kHz PCM
+            with Wav2Vec2 and ONNX Runtime.
+          </p>
+          <span class="go">
+            <a href="https://github.com/nxn0/aegis" target="_blank" rel="noopener">repo ↗</a>
+            <a href="https://github.com/nxn0/aegis/releases/tag/1.0.0" target="_blank" rel="noopener">apk v1.0 ↗</a>
+          </span>
+        </li>
+        <li class="row it">
+          <h3>Vanishing Point</h3>
+          <span class="no">02</span>
+          <span class="org">Python · Django · Celery · Redis</span>
+          <p>a library management platform with catalog and checkout workflows, payment verification, and background overdue-fine processing.</p>
+          <span class="go">
+            <a href="https://github.com/nxn0/vanishing-point" target="_blank" rel="noopener">repo ↗</a>
+          </span>
+        </li>
+        <li class="row it">
+          <h3>Linux From Scratch</h3>
+          <span class="no">03</span>
+          <span class="org">Linux · GCC · glibc · kernel</span>
+          <p>a bootable Linux system built from source, including a cross-compilation toolchain, custom kernel, bootloader, and init scripts.</p>
+          <span class="go">
+            <a href="https://github.com/nxn0" target="_blank" rel="noopener">github ↗</a>
+          </span>
+        </li>
+        <li class="row it">
+          <h3>Pretty Pastel Pink</h3>
+          <span class="no">04</span>
+          <span class="org">Firefox theme · Mozilla Add-ons</span>
+          <p>a pastel pink Firefox theme published on Mozilla Add-ons.</p>
+          <span class="go">
+            <a href="https://addons.mozilla.org/en-US/firefox/addon/pretty-pastel-pink" target="_blank" rel="noopener">add-on ↗</a>
+          </span>
+        </li>
+        <li class="row it">
+          <h3>KamKontroller</h3>
+          <span class="no">05</span>
+          <span class="org">Qt 6 · C++ · V4L2 · FFmpeg</span>
+          <p>
+            a desktop camera app for discovering V4L2 devices, previewing video, recording, capturing photos, creating timelapses,
+            and adjusting camera controls.
+          </p>
+          <span class="go">
+            <a href="https://github.com/nxn0/kamkontroller" target="_blank" rel="noopener">repo ↗</a>
+          </span>
+        </li>
+        <li class="row it">
+          <h3>game-recommender-3000</h3>
+          <span class="no">06</span>
+          <span class="org">Python · logistic regression</span>
+          <p>a game recommendation system using logistic regression, because why not?</p>
+          <span class="go">
+            <a href="https://github.com/nxn0/game-recommender-3000" target="_blank" rel="noopener">repo ↗</a>
+          </span>
+        </li>
+      </ol>
+    </section>
+
+    <!-- contact -->
+    <section class="pg" id="p-contact" data-n="contact">
+      <h2 class="it">contact <em>me</em></h2>
+      <p class="it">say hello — about systems, security, or a project worth building.</p>
+      <div class="links it">
+        <a href="https://linkedin.com/in/nxn0" target="_blank" rel="noopener"><span>linkedin</span><small>in/nxn0 ↗</small></a>
+        <a href="https://github.com/nxn0" target="_blank" rel="noopener"><span>github</span><small>nxn0 ↗</small></a>
+        <a href="mailto:nandana.rajan.r@gmail.com"><span>email</span><small>nandana.rajan.r@gmail.com ↗</small></a>
+        <div class="r2"><span>discord</span><small>nxndona</small></div>
+      </div>
+      <p class="lbl it" style="margin-top:2.4rem">i log. i build. i exist.</p>
+    </section>
+  </aside>
+
+  <script>
+    const $ = (s) => document.querySelector(s);
+    const $$ = (s) => [...document.querySelectorAll(s)];
+
+    const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const root = document.documentElement;
+    const body = document.body;
+
+    /* text scramble / decode effect */
+    const CH = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/+#';
+
+    function scr(el, txt) {
+      if (!el) return;
+      if (RM) {
+        el.textContent = txt;
+        return;
+      }
+      cancelAnimationFrame(el._r);
+
+      const n = txt.length;
+      const t0 = performance.now();
+      const D = Math.min(900, 260 + n * 26);
+
+      const f = (now) => {
+        const p = Math.min(1, (now - t0) / D) * (n + 5);
+        let o = '';
+        for (let i = 0; i < n; i++) {
+          const c = txt[i];
+          if (c === ' ' || p > i + 5) o += c;
+          else if (p > i) o += CH[(Math.random() * CH.length) | 0];
+          else o += ' ';
+        }
+        el.textContent = o;
+        if (p < n + 5) el._r = requestAnimationFrame(f);
+      };
+
+      el._r = requestAnimationFrame(f);
+    }
+
+    /* entrance: corners materialise, name decodes */
+    root.style.setProperty('--dim', '.32');
+    requestAnimationFrame(() => requestAnimationFrame(() => body.classList.add('ready')));
+
+    $$('[data-scr]').forEach((e) => {
+      const t = e.textContent;
+      e.textContent = ' ';
+      setTimeout(() => scr(e, t), 250);
+    });
+
+    /* clock */
+    const clk = $('#clk');
+    const tick = () => {
+      try {
+        clk.textContent = new Date().toLocaleTimeString('en-GB', {
+          timeZone: 'Asia/Kolkata',
+          hour: '2-digit',
+          minute: '2-digit',
+        });
+      } catch (e) {}
+    };
+    tick();
+    setInterval(tick, 15000);
+
+    /* drawer, driven by the URL hash */
+    const panel = $('#panel');
+    const sn = $('#sn');
+    const nav = $$('.tr a');
+    let cur = '';
+
+    function show() {
+      const id = location.hash.slice(1);
+      const pg = id && $('#p-' + id);
+
+      nav.forEach((a) => a.classList.toggle('on', a.hash === '#' + id && !!pg));
+
+      // no matching page: close the drawer
+      if (!pg) {
+        if (cur) {
+          cur = '';
+          panel.classList.add('shut');
+          body.classList.remove('open');
+          panel.setAttribute('aria-hidden', 'true');
+          root.style.setProperty('--dim', '.32');
+          scr(sn, 'index');
+          setTimeout(() => {
+            if (!cur) $$('.pg').forEach((p) => p.classList.remove('cur-pg', 'in'));
+          }, 700);
+        }
+        return;
+      }
+
+      if (id === cur) return;
+      cur = id;
+
+      // open the drawer on the requested page
+      panel.classList.remove('shut');
+      body.classList.add('open');
+      panel.setAttribute('aria-hidden', 'false');
+      root.style.setProperty('--dim', '.8');
+      scr(sn, pg.dataset.n);
+
+      $$('.pg').forEach((p) => p.classList.remove('cur-pg', 'in'));
+      pg.classList.add('cur-pg');
+      [...pg.querySelectorAll('.it')].forEach((e, i) =>
+        e.style.setProperty('--d', (0.25 + i * 0.07).toFixed(2) + 's')
+      );
+
+      panel.scrollTop = 0;
+      requestAnimationFrame(() => requestAnimationFrame(() => pg.classList.add('in')));
+    }
+
+    const home = () => {
+      history.pushState('', document.title, location.pathname + location.search);
+      show();
+    };
+
+    addEventListener('hashchange', show);
+    show();
+
+    nav.forEach((a) =>
+      a.addEventListener('click', (e) => {
+        if (a.classList.contains('on')) {
+          e.preventDefault();
+          home();
+        }
+      })
+    );
+
+    $('.nm').addEventListener('click', (e) => {
+      e.preventDefault();
+      home();
+    });
+    $('.x').addEventListener('click', home);
+    $('#veil').addEventListener('click', home);
+
+    addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && cur) home();
+    });
+  </script>
+  <script src="assets/room-bg.js?v=4"></script>
 </body>
 </html>
