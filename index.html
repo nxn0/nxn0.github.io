@@ -6,7 +6,9 @@
   <title>Nandana Rajan .R (@nxn0) — portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300&family=Playfair+Display:ital@1&family=VT323&display=swap" rel="stylesheet">
+  <!-- Arimo (Arial-metric) subset to just "g": gives the title font a single-storey g -->
+  <link href="https://fonts.googleapis.com/css2?family=Arimo:wght@700&text=g&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Inter:wght@200&family=Playfair+Display:ital@1&family=VT323&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #000;
@@ -14,7 +16,8 @@
       --dim: rgba(255, 255, 255, .62);
       --line: rgba(255, 255, 255, .2);
       --body: 'Inter', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
-      --title: Arial, Helvetica, sans-serif;
+      /* 'Arimo' only contains the glyph "g", so every other letter falls through to Bricolage */
+      --title: 'Arimo', 'Bricolage Grotesque', Arial, Helvetica, sans-serif;
       --fancy: 'Playfair Display', Georgia, 'Times New Roman', serif;
       --mono: ui-monospace, Menlo, Consolas, 'Courier New', monospace;
       color-scheme: dark;
@@ -40,7 +43,7 @@
       background: var(--bg);
       color: var(--fg);
       font-family: var(--body);
-      font-weight: 300;
+      font-weight: 200;
       line-height: 1.75;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
@@ -291,11 +294,13 @@
     .nm {
       display: block;
       font-family: var(--title);
+      font-optical-sizing: auto;
       font-weight: 700;
-      font-size: .95rem;
-      letter-spacing: -.01em;
+      font-size: 1rem;
+      letter-spacing: -.02em;
       text-decoration: none;
-      color: var(--fg);
+      color: rgba(255, 255, 255, .92);
+      text-shadow: 0 1px 12px rgba(4, 6, 10, .55);
       margin-bottom: .4rem;
       white-space: nowrap;
     }
